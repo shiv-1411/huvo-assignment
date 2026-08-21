@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Northstar Homes | AI Sales Agent</title>
+
+    <link
+        rel="stylesheet"
+        href="/static/style.css"
+    >
+</head>
+
+<body>
+
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                N
+            </div>
+
+            <div>
+                <h2>Northstar</h2>
+                <span>HOMES</span>
+            </div>
+
+        </div>
+
+
+        <div class="project-summary">
+
+            <div class="project-label">
+                FEATURED PROJECT
+            </div>
+
+            <h1>Northstar One</h1>
+
+            <p>
+                📍 Sector 79, Gurugram
+            </p>
+
+        </div>
+
+
+        <div class="property-options">
+
+            <div class="property-card">
+
+                <div class="property-top">
+                    <span>2 BHK</span>
+                    <span class="property-dot"></span>
+                </div>
+
+                <strong>₹1.35 Cr</strong>
+
+                <small>Onwards</small>
+
+            </div>
+
+
+            <div class="property-card">
+
+                <div class="property-top">
+                    <span>3 BHK</span>
+                    <span class="property-dot"></span>
+                </div>
+
+                <strong>₹1.75 Cr</strong>
+
+                <small>Onwards</small>
+
+            </div>
+
+        </div>
+
+
+        <!-- LIVE LEAD INSIGHTS -->
+
+        <div class="lead-panel">
+
+            <div class="panel-title">
+
+                <span>Lead Insights</span>
+
+                <div class="live-badge">
+                    <span></span>
+                    LIVE
+                </div>
+
+            </div>
+
+
+            <div class="lead-item">
+
+                <span class="lead-label">
+                    Configuration
+                </span>
+
+                <strong id="lead-configuration">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="lead-item">
+
+                <span class="lead-label">
+                    Budget
+                </span>
+
+                <strong id="lead-budget">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="lead-item">
+
+                <span class="lead-label">
+                    Interest
+                </span>
+
+                <strong
+                    id="lead-interest"
+                    class="interest-neutral"
+                >
+                    Unknown
+                </strong>
+
+            </div>
+
+
+            <div class="lead-item">
+
+                <span class="lead-label">
+                    Site Visit
+                </span>
+
+                <strong id="lead-visit">
+                    Not discussed
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="powered-by">
+
+            <span class="ai-pulse"></span>
+
+            Powered by AI
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- MAIN CHAT -->
+
+    <main class="main-chat">
+
+
+        <header class="chat-header">
+
+            <div class="agent-info">
+
+                <div class="agent-avatar">
+
+                    <span>AI</span>
+
+                    <div class="online-dot"></div>
+
+                </div>
+
+
+                <div>
+
+                    <h3>Northstar AI Assistant</h3>
+
+                    <p>
+                        Online • Ready to help
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="new-chat-button"
+                onclick="startNewChat()"
+            >
+                + New Chat
+            </button>
+
+        </header>
+
+
+
+        <!-- CHAT -->
+
+        <div
+            id="chat-box"
+            class="chat-box"
+        >
+
+            <div class="welcome">
+
+                <div class="welcome-icon">
+                    ✦
+                </div>
+
+                <h2>Find your next home.</h2>
+
+                <p>
+                    Hi! I'm the AI sales assistant for
+                    Northstar Homes.
+                </p>
+
+                <p>
+                    I can help you explore apartments,
+                    understand pricing, and schedule
+                    a site visit.
+                </p>
+
+            </div>
+
+
+            <div class="message bot-message">
+
+                <div class="avatar">
+                    AI
+                </div>
+
+                <div class="message-content">
+
+                    Hello! 👋
+
+                    <br><br>
+
+                    What kind of home are you looking for
+                    — 2 BHK or 3 BHK?
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- QUICK ACTIONS -->
+
+        <div class="quick-actions">
+
+            <button
+                onclick="sendQuickMessage('I am interested in a 2 BHK')"
+            >
+                🏠 Explore 2 BHK
+            </button>
+
+
+            <button
+                onclick="sendQuickMessage('I am interested in a 3 BHK')"
+            >
+                🏢 Explore 3 BHK
+            </button>
+
+
+            <button
+                onclick="sendQuickMessage('What are the prices?')"
+            >
+                💰 View Pricing
+            </button>
+
+
+            <button
+                onclick="sendQuickMessage('I want to schedule a site visit')"
+            >
+                📅 Book Site Visit
+            </button>
+
+        </div>
+
+
+
+        <!-- INPUT -->
+
+        <div class="input-wrapper">
+
+            <div class="input-container">
+
+                <input
+                    type="text"
+                    id="message-input"
+                    placeholder="Ask anything about Northstar One..."
+                    autocomplete="off"
+                >
+
+
+                <button
+                    id="send-button"
+                    onclick="sendMessage()"
+                >
+                    <span>Send</span>
+                    <span class="send-arrow">↑</span>
+                </button>
+
+            </div>
+
+
+            <p class="input-note">
+
+                AI responses are generated based on
+                available project information.
+
+            </p>
+
+        </div>
+
+
+    </main>
+
+</div>
+
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
